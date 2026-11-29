@@ -42,8 +42,14 @@ export default async function handler(req,res){
     const data=await upstream.json().catch(()=>({}));
 
     if(!upstream.ok){
-      // Yanlış API kısıtı / geçici Google hatası kullanıcıya 4xx/5xx olarak yansımasın.
-      res.setHeader('Cache-Control','public, s-maxage=1800, stale-while-revalidate=86400');
+      // Keep the cause in server logs without exposing the API key to visitors.
+      console.warn('Google reviews upstream denied',JSON.stringify({
+        status:upstream.status,
+        code:data.error?.status,
+        message:String(data.error?.message||'').replaceAll(apiKey,'[redacted]'),
+        reasons:(data.error?.details||[]).map(detail=>detail.reason).filter(Boolean)
+      }));
+      res.setHeader('Cache-Control','no-store');
       return res.status(200).json(fallbackPayload(`google-${upstream.status}`));
     }
 
@@ -73,8 +79,9 @@ export default async function handler(req,res){
       available:true,
       updatedAt:new Date().toISOString()
     });
-  }catch{
-    res.setHeader('Cache-Control','public, s-maxage=300, stale-while-revalidate=86400');
+  }catch(error){
+    console.warn('Google reviews request failed',error?.name||'Error');
+    res.setHeader('Cache-Control','no-store');
     return res.status(200).json(fallbackPayload('network-error'));
   }
 }
