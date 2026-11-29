@@ -102,7 +102,7 @@
       "permanent": true
     }
   ],
-  "buildCommand": "node scripts/diagnose-google-reviews.mjs && npm run build",
+  "buildCommand": "npm run build",
   "outputDirectory": ".",
   "headers": [
     {
