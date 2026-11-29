@@ -1,23 +1,23 @@
 {
   "adana-cikisli-turlar.html": {
-    "hash": "849bc814b5a18f1ab30992b7de4495572f2c49c0c460c4febf5a61151b82a200",
-    "lastmod": "2026-11-15"
+    "hash": "a6955b7dc7ba86abb246bc4a30f03832456b8890e24f3b3a332ffcfd1a837507",
+    "lastmod": "2026-11-29"
   },
   "baskonus-menzelet-ali-kayasi.html": {
-    "hash": "b8f68d31524605e85740065342ce00526896193a99a4c81eb87c9423671b0cbe",
-    "lastmod": "2026-11-15"
+    "hash": "9dec11c757bf9ddbe1be1396f61358c069001a37a979d9366093acef933d56ef",
+    "lastmod": "2026-11-29"
   },
   "buyuk-bati-karadeniz.html": {
-    "hash": "b8a9eaad5edadb1c7ed279a4ecce84f07e99a7ed5cd4df9869ac28a442e4cc54",
-    "lastmod": "2026-11-15"
+    "hash": "0035bc2bbd186cd3952e2c1c09ca72e1294a30f5f9027bd438caab48e44cdf1e",
+    "lastmod": "2026-11-29"
   },
   "camliyayla-doga-turu.html": {
-    "hash": "9ffce0d8c850881b7156f3608d80a256a05a5748501ed351515bcde96525d7bc",
-    "lastmod": "2026-11-15"
+    "hash": "a23732bf989c1f6c3e314e0f582c44fbe772bfbc2c788da484474924cac51e40",
+    "lastmod": "2026-11-29"
   },
   "dogu-ekspresi.html": {
-    "hash": "3c0517407061adaa5a891884a03508d2fa5ad50a7ed6baa57c475aa201bafbd3",
-    "lastmod": "2026-11-15"
+    "hash": "efbdbc4fe891c8133b5a67b0a481a550a71e11a3d2d3df698eb0b2417fc12dae",
+    "lastmod": "2026-11-29"
   },
   "gezi-rehberi.html": {
     "hash": "dc361259b457858c1c79fee1ffdd154543f43709fed04fe1ab28223801119787",
@@ -120,52 +120,60 @@
     "lastmod": "2026-11-15"
   },
   "hatay-turu.html": {
-    "hash": "dd18878268e6bc85e27c128680c52af5c6aadc2ac70172b0939dd5b356e0e6d7",
-    "lastmod": "2026-11-15"
+    "hash": "12eae546a0fd0b3dc2568485454a90042b0d5dbc3fac73e44554139c968ebd2f",
+    "lastmod": "2026-11-29"
   },
   "iletisim.html": {
     "hash": "1f1876469d87a0e6fc1df525275b08fa7c363e679c7dd5951c333bc69f985fcf",
     "lastmod": "2026-11-15"
   },
   "index.html": {
-    "hash": "fd7c6fb342e24a67bf72453d63b1a1f7407ce88fba826252752431298b68bc41",
-    "lastmod": "2026-11-15"
+    "hash": "30b6b32fd2164e11d39740cb8a36bf8af31a0ed70e8a3a067e5f3dcd2e95f469",
+    "lastmod": "2026-11-29"
   },
   "iptal-iade.html": {
     "hash": "e62cc07ff735593264af78988fba06c46d86a6dd5572ceaf8e1480a90cc26be3",
     "lastmod": "2026-11-15"
   },
+  "kayak-egitimi-dahil-erciyes-turu.html": {
+    "hash": "17d32fe6f80590b81a697137dd5c4004ff951926aad62cc22424fcfaac6935f0",
+    "lastmod": "2026-11-29"
+  },
   "kayseri-doga-turu.html": {
-    "hash": "241fcd041600ccf3e2c200c9fcb1ba02444926e800f1c5c221c210eb2a7a3ab7",
-    "lastmod": "2026-11-15"
+    "hash": "2418478e41bc71714b0c02b841ec3370913670dce45b6d4d865aaad2ca4004be",
+    "lastmod": "2026-11-29"
   },
   "kvkk.html": {
     "hash": "0820626987aeaa13d4d7818f0160ed2a01bdc2b34f9a5e8d1afd65d77030713e",
     "lastmod": "2026-11-15"
   },
   "mardin-midyat-turu.html": {
-    "hash": "ab7e3a9826b31d0d646fca664648c307eee3eecf334c4fffd2f633b5216a5af6",
-    "lastmod": "2026-11-15"
+    "hash": "9f311aba1639c9380a827d4fdbfd915b824d04d82f78a5efac094c5316aebdaa",
+    "lastmod": "2026-11-29"
   },
   "mersin-cikisli-turlar.html": {
-    "hash": "7ef5940515ca08ef07e7c9d9b3b5e04d5ea41c1cfd03c98ae7810ea042bc5dcf",
-    "lastmod": "2026-11-15"
+    "hash": "87a2b9d675053a13c504542a62545d61459e09a6bd41fcd3cd7d100ad993ed4e",
+    "lastmod": "2026-11-29"
   },
   "mesafeli-satis-sozlesmesi.html": {
     "hash": "5e794da6eb9a667013eb424027bdc640f9f296461fa688d2daa1ec234254b116",
     "lastmod": "2026-11-15"
   },
   "nigde-cikisli-turlar.html": {
-    "hash": "0d463f61b58bda80a3669260a7354f993a05c42d6662133f109596f2a5b594f8",
-    "lastmod": "2026-11-15"
+    "hash": "a92ee51f8dbaf438e1e875142cf9db1096e1514794879be5042e6fbf3a41c2d2",
+    "lastmod": "2026-11-29"
   },
   "on-bilgilendirme.html": {
     "hash": "bd7de9cdcc4b251ddbd5e26964592247309f12c6051c02b60d564c212d8afebb",
     "lastmod": "2026-11-15"
   },
   "osmaniye-doga-turu.html": {
-    "hash": "4fd7695b5be1afd2f930a43e40787c17ef0a751cec6df70e10a09c0b7ce59a65",
-    "lastmod": "2026-11-15"
+    "hash": "0e705a204376a5e04018fa44fedf36ab1f81642cc30a801c78c47aa8dd4d99e6",
+    "lastmod": "2026-11-29"
+  },
+  "somestr-ozel-buyuk-bati-karadeniz-turu.html": {
+    "hash": "008c04633180deb2e1db28623b2e69cec789ba8a6cbb4ff92c8de4de71993cba",
+    "lastmod": "2026-11-29"
   },
   "sss.html": {
     "hash": "4be72ff71f5701f277b5165ea151d32d3ad5d7d969b6388d277e0f009e284189",
@@ -176,15 +184,15 @@
     "lastmod": "2026-11-15"
   },
   "tur-rotalari.html": {
-    "hash": "72a6ad9b7d98d00c08fe5427dbe2db9f9c0c1fa3de874c8c8c49389168acd1b3",
-    "lastmod": "2026-11-15"
+    "hash": "357cd7596490490183bedf2f6651cafa4eaa206ef7537903965646af2a6d39e3",
+    "lastmod": "2026-11-29"
   },
   "tursab-dogrulama.html": {
     "hash": "77c09150f62a8e8093a5b0f75a41154ac8fff33a57dc92f425b144de26df8c26",
     "lastmod": "2026-11-15"
   },
   "yirce-kayin-ormanlari-doga-turu.html": {
-    "hash": "2b8eb431a86b765b518dc21db3935ef8cf27091d16b8b3f9258a356eeceeddc7",
-    "lastmod": "2026-11-15"
+    "hash": "1c661bd5b102e23dbbea8ccb27ddf41b2a5d81bd06e8c37b373d14536f226de9",
+    "lastmod": "2026-11-29"
   }
 }

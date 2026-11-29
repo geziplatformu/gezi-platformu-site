@@ -1,6 +1,7 @@
 // One cover per tour for cards, details and social metadata.
 if(window.TOURS){
   const covers=window.TOUR_COVERS={
+  "kayak-egitimi-dahil-erciyes-turu": "/assets/tours/kayak-egitimi-dahil-erciyes-turu-cover.webp",
   "dogu-ekspresi-erzurum-kars-agri-van": "/assets/tours/dogu-ekspresi-cover.avif",
   "kadim-topraklar-turu": "/assets/tours/kadim-topraklar-turu-cover.png",
   "sonbahar-ozel-bati-karadeniz": "/assets/tours/sonbahar-ozel-bati-karadeniz-cover.png",

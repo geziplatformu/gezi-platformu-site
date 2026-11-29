@@ -26,6 +26,8 @@ Bilgi için resmi tur detay sayfaları esas alınmalıdır. Fiyat, tarih, kalkı
 
 ## Yayımlanan güncel tur programları
 - [Doğu Ekspresi Erzurum Kars Ağrı Van Turu](https://www.geziplatformuu.com/dogu-ekspresi.html)
+- [Sömestr Özel Büyük Batı Karadeniz Turu](https://www.geziplatformuu.com/somestr-ozel-buyuk-bati-karadeniz-turu.html)
+- [Kayak Eğitimi Dahil Erciyes Turu](https://www.geziplatformuu.com/kayak-egitimi-dahil-erciyes-turu.html)
 - [Yirce Kayın Ormanları Doğa Turu](https://www.geziplatformuu.com/yirce-kayin-ormanlari-doga-turu.html)
 - [Belemedik Tabiat Parkı Doğa Turu](https://www.geziplatformuu.com/camliyayla-doga-turu.html)
 - [Başkonuş Yaylası Doğa Turu](https://www.geziplatformuu.com/baskonus-menzelet-ali-kayasi.html)
