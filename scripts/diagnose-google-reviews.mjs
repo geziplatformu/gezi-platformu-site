@@ -1,3 +1,4 @@
+import {getVercelOidcToken} from '@vercel/oidc';
 const project="project-5028ec93-ee7e-422b-92f",number="332223419700";
 const audience="//iam.googleapis.com/projects/"+number+"/locations/global/workloadIdentityPools/vercel-gezi-platformu/providers/vercel-gezi-platformu";
 const account="gezi-platformu-analytics@"+project+".iam.gserviceaccount.com";
@@ -6,7 +7,8 @@ const safe=v=>secrets.reduce((s,k)=>s.replaceAll(k,"[redacted]"),JSON.stringify(
 const log=(stage,data)=>console.log("REVIEWS_DIAGNOSTIC",stage,safe(data));
 async function request(url,init={}){const r=await fetch(url,{...init,signal:AbortSignal.timeout(12000)});const d=await r.json().catch(()=>({}));return {r,d};}
 try{
- const subjectToken=process.env.VERCEL_OIDC_TOKEN;
+ const subjectToken=await getVercelOidcToken({audience});
+ secrets.push(subjectToken);
  if(!subjectToken){log("oidc",{available:false});}else{
  let {r,d}=await request("https://sts.googleapis.com/v1/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audience,grantType:"urn:ietf:params:oauth:grant-type:token-exchange",requestedTokenType:"urn:ietf:params:oauth:token-type:access_token",scope:"https://www.googleapis.com/auth/cloud-platform",subjectTokenType:"urn:ietf:params:oauth:token-type:jwt",subjectToken})});
  log("sts",{status:r.status,error:d.error,error_description:d.error_description});
