@@ -10,20 +10,17 @@
   style.id='gp-winter-effects-style';
   style.textContent=`
     .gp-winter-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482998;contain:layout style paint}
-    .gp-winter-flake{position:absolute;top:-16px;left:var(--x);width:var(--size);height:var(--size);opacity:0;animation:gpSnowFall var(--duration) linear var(--delay) infinite}
-    .gp-winter-crystal{display:block;width:100%;height:var(--height);border-radius:54% 46% 59% 41%;background:radial-gradient(ellipse at 40% 35%,#fff 15%,rgba(255,255,255,.98) 42%,rgba(220,226,230,.8) 72%,rgba(255,255,255,0) 100%);box-shadow:0 .5px 1.2px rgba(70,80,90,.28);filter:blur(var(--blur));animation:gpSnowSway var(--sway) ease-in-out var(--delay) infinite alternate}
+    .gp-winter-flake{position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 1px 1px rgba(72,119,150,.65));animation:gpSnowFall var(--duration) linear var(--delay) infinite}
+    .gp-winter-flake svg{display:block;width:100%;height:100%;animation:gpSnowSway var(--sway) ease-in-out var(--delay) infinite alternate}
     @keyframes gpSnowFall{
-      0%{transform:translate3d(0,0,0);opacity:0}
-      7%,91%{opacity:var(--opacity)}
-      100%{transform:translate3d(var(--drift),calc(100vh + 32px),0);opacity:0}
+      0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+      6%,90%{opacity:var(--opacity)}
+      100%{transform:translate3d(var(--drift),calc(100vh + 48px),0) rotate(140deg);opacity:0}
     }
-    @keyframes gpSnowSway{
-      from{transform:translateX(calc(var(--swing) * -1)) rotate(-12deg)}
-      to{transform:translateX(var(--swing)) rotate(18deg)}
-    }
-    .gp-winter-snow.is-paused .gp-winter-flake,.gp-winter-snow.is-paused .gp-winter-crystal{animation-play-state:paused}
-    @media(max-width:700px){.gp-winter-flake:nth-child(n+31){display:none}}
-    @media(prefers-reduced-motion:reduce){.gp-winter-snow{display:none}.gp-winter-flake,.gp-winter-crystal{animation:none}}
+    @keyframes gpSnowSway{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+    .gp-winter-snow.is-paused .gp-winter-flake,.gp-winter-snow.is-paused svg{animation-play-state:paused}
+    @media(max-width:700px){.gp-winter-flake:nth-child(n+13){display:none}}
+    @media(prefers-reduced-motion:reduce){.gp-winter-snow{display:none}.gp-winter-flake,.gp-winter-flake svg{animation:none}}
   `;
   document.head.appendChild(style);
 
@@ -34,21 +31,18 @@
 
   const rand=(min,max)=>Math.random()*(max-min)+min;
   const isMobile=window.innerWidth<=700;
-  const count=isMobile?30:56;
+  const count=isMobile?12:24;
+  const branches=Array.from({length:6},(_,i)=>
+    `<path d="M0 0V-9M0-6L-3-8M0-6L3-8" transform="rotate(${i*60})"/>`
+  ).join('');
 
   for(let i=0;i<count;i++){
     const flake=document.createElement('span');
     flake.className='gp-winter-flake';
-    // Small distant flakes fall slowly; nearer soft clumps are larger and faster.
-    const depth=i%3;
-    const duration=depth===0?rand(22,32):depth===1?rand(16,24):rand(11,18);
-    const size=depth===0?rand(2,4):depth===1?rand(4,6):rand(6,9);
-    const opacity=depth===0?rand(.45,.7):depth===1?rand(.65,.9):rand(.8,1);
-    const blur=depth===0?rand(.2,.5):depth===1?rand(0,.2):rand(.15,.4);
-    flake.style.cssText=`--x:${rand(1,98)}%;--size:${size}px;--height:${rand(75,100)}%;--blur:${blur}px;--drift:${rand(-45,45)}px;--duration:${duration}s;--delay:${-rand(0,duration)}s;--opacity:${opacity};--sway:${rand(3,6)}s;--swing:${rand(4,15)}px`;
-    const crystal=document.createElement('span');
-    crystal.className='gp-winter-crystal';
-    flake.appendChild(crystal);
+    const duration=rand(13,23);
+    const size=isMobile?rand(7,15):rand(8,18);
+    flake.style.cssText=`--x:${rand(1,98)}%;--size:${size}px;--drift:${rand(-40,40)}px;--duration:${duration}s;--delay:${-rand(0,duration)}s;--opacity:${rand(.55,.9)};--sway:${rand(2.5,5)}s`;
+    flake.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="#f4fbff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${branches}</svg>`;
     layer.appendChild(flake);
   }
 
