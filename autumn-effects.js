@@ -10,7 +10,7 @@
   style.id='gp-winter-effects-style';
   style.textContent=`
     .gp-winter-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482998;contain:layout style paint}
-    .gp-winter-flake{position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 1px 1px rgba(72,119,150,.65));animation:gpSnowFall var(--duration) linear var(--delay) infinite}
+    .gp-winter-flake{position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 0 1px rgba(50,95,125,.9)) drop-shadow(0 1px 2px rgba(50,95,125,.4));animation:gpSnowFall var(--duration) linear var(--delay) infinite}
     .gp-winter-flake svg{display:block;width:100%;height:100%;animation:gpSnowSway var(--sway) ease-in-out var(--delay) infinite alternate}
     @keyframes gpSnowFall{
       0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
@@ -40,9 +40,9 @@
     const flake=document.createElement('span');
     flake.className='gp-winter-flake';
     const duration=rand(13,23);
-    const size=isMobile?rand(7,15):rand(8,18);
-    flake.style.cssText=`--x:${rand(1,98)}%;--size:${size}px;--drift:${rand(-40,40)}px;--duration:${duration}s;--delay:${-rand(0,duration)}s;--opacity:${rand(.55,.9)};--sway:${rand(2.5,5)}s`;
-    flake.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="#f4fbff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${branches}</svg>`;
+    const size=isMobile?rand(12,20):rand(14,24);
+    flake.style.cssText=`--x:${rand(1,98)}%;--size:${size}px;--drift:${rand(-40,40)}px;--duration:${duration}s;--delay:${-rand(0,duration)}s;--opacity:${rand(.8,1)};--sway:${rand(2.5,5)}s`;
+    flake.innerHTML=`<svg viewBox="-12 -12 24 24" fill="none" stroke="#f4fbff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${branches}</svg>`;
     layer.appendChild(flake);
   }
 
