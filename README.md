@@ -19,6 +19,12 @@ Bu site statik HTML/CSS/JS yapısında hazırlanmıştır ve Vercel üzerinden y
 
 Aynı görsel alan için birden fazla geçici JS/CSS dosyası oluşturulmamalıdır. Yeni bir özellik eklerken önce yukarıdaki aktif dosyalardan hangisinin sorumlu olduğu belirlenmeli ve mümkünse yalnızca o dosya değiştirilmelidir. Tek seferlik düzeltme scriptleri ve workflow'lar iş bittikten sonra depoda bırakılmamalıdır.
 
+## Google yorumları ve istek sınırı
+
+`api/google-reviews.js`, Google Places (Yeni) verisini en fazla saatte bir yeniler. Tüm sunucu örnekleri ve yayınlar `INSTAGRAM_READ_WRITE_TOKEN` (yoksa `BLOB_READ_WRITE_TOKEN`) ile aynı Blob alanındaki saatlik rezervasyonu paylaşır. `allowOverwrite: false` aynı saatte ikinci yenilemeyi engeller; rezervasyon hatasında Google'a istek gönderilmez. Saatlik rezervasyonlar iki gün sonra otomatik silinir. Böylece Google'ın 25 saatlik yaz saati geçiş gününde bile en fazla 25 istek gönderilir; Cloud Console'daki günlük 32 kotası ek koruma olarak kalır. Önceki site sürümleri, başka uygulamalar ve API anahtarının harici kullanımı bu kod sınırına dahil değildir.
+
+Eski Places API'sine geçiş ve saat içinde otomatik tekrar denemesi yapılmaz. Son başarılı yorumlar en fazla 24 saat kullanılır; veri yoksa mevcut Google işletme profili bağlantısı gösterilir. Önizleme yayınları yalnızca önbelleği okur. Tarayıcıdaki yenileme zamanı gerçek `updatedAt` değerinden gelir. Kontrol: `npm run test:reviews`.
+
 ## Tur bilgilerini değiştirme
 
 Temel tur bilgileri `tours.js`, ek tur kayıtları `tours-extra.js` dosyasındadır. Fiyat, tarih, rota, görsel ve açıklama değişikliklerinde mevcut veri yapısı korunmalıdır.

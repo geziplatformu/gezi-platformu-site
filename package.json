@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:reviews": "node --test tests/google-reviews.test.mjs",
     "generate:guides": "node scripts/generate-guides.mjs && node scripts/generate-seo.mjs",
     "assets:guides": "node scripts/download-guide-assets.mjs",
     "check": "node scripts/check-site.mjs && node scripts/check-tour-dates.mjs && node scripts/check-discovery.mjs",
@@ -12,6 +13,6 @@
   },
   "dependencies": {
     "@vercel/oidc": "^3.8.5",
-    "@vercel/blob": "^2.0.0"
+    "@vercel/blob": "^2.9.0"
   }
 }
