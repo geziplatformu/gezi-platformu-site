@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {renderTourTerms} from './tour-terms.mjs';
 import {business,discoveryContent} from './discovery-content.mjs';
+import {addGuideReaderCounts} from './guide-reader-markup.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const origin='https://www.geziplatformuu.com';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -128,6 +129,7 @@ const descriptions={
 function faq(doc){return all(doc,n=>n.tag==='details'&&!cls(n,'tour-terms-details')).map(d=>{const s=one(d,n=>n.tag==='summary');const q=one(s||d,n=>cls(n,'faq-question'));const answer=one(d,n=>cls(n,'faq-answer'));return {'@type':'Question',name:text(q||s),acceptedAnswer:{'@type':'Answer',text:answer?text(answer):d.children.filter(c=>c!==s).map(text).join(' ').trim()}}}).filter(q=>q.name&&q.acceptedAnswer.text&&!q.name.includes('Tur tarihleri'));}
 for(const f of files){
  let html=read(f),doc=parse(html),url=canonical(f),info=pageInfo.get(f),title=titles[f]||text(one(doc,n=>n.tag==='title')),desc=descriptions[f]||info.desc||`${info.name}. Gezi Platformu – Mersin Özbek Turizm tur ve seyahat bilgileri.`;
+ html=addGuideReaderCounts(html,f);
  // Remove previously generated sections before deterministic regeneration.
  html=html.replace(/<aside\b[^>]*id="seo-schedule-notice"[^>]*>[\s\S]*?<\/aside>/g,'');
  html=html.replace(/\n?<section\b[^>]*id="seo-[^"]+"[^>]*>[\s\S]*?<\/section>\n?/g,'').replace(/\n?<nav\b[^>]*id="seo-site-nav"[^>]*>[\s\S]*?<\/nav>\n?/g,'');

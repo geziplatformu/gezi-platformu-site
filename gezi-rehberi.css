@@ -4,3 +4,8 @@
 @media(max-width:900px){.guide-grid{grid-template-columns:repeat(2,1fr)}.article-layout{grid-template-columns:1fr}.article-toc{display:none}.related-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.guide-intro{padding-top:38px}.guide-grid{grid-template-columns:1fr}.guide-list-head{align-items:start;flex-direction:column;gap:3px}.budget-grid{grid-template-columns:1fr}.guide-card h2{font-size:22px}.article-hero{margin-left:-16px;margin-right:-16px}.article-hero img{border-radius:0}.article-head{padding-top:15px}.related{margin-top:52px}}
 .food-photo{margin:20px 0}.food-photo img{display:block;width:100%;height:clamp(230px,42vw,420px);object-fit:cover;border-radius:18px;background:#e5ebe7}.food-photo figcaption{font-size:12px;color:#748079;margin-top:7px}
+
+/* Public readership totals on each guide and its card. */
+.guide-read-count{display:inline-flex;align-items:center;gap:6px;color:inherit;font-size:14px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.guide-read-count svg{flex:none}.guide-card .guide-read-count{display:flex;margin:0 0 12px;color:#52645c}.article-meta{flex-wrap:wrap;align-items:center}.article-meta .guide-read-count{margin-left:6px}
+html[data-site-theme="dark"] .guide-read-count{color:#c1d2c9}
