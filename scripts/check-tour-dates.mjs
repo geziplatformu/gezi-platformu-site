@@ -51,3 +51,19 @@ assert.equal(vm.runInContext('hasUpcomingDeparture(winterTour)',context),false);
 context.yearlessTour={dates:'15–20 Aralık'};
 assert.equal(vm.runInContext('hasUpcomingDeparture(yearlessTour)',context),false);
 console.log('Browser listing: current, expired and unconfirmed-year tour visibility passed.');
+
+// One-night Erciyes season keeps all 16 departures and both hotel products separate.
+vm.runInContext(fs.readFileSync(new URL('../tours-extra.js',import.meta.url),'utf8'),context);
+context.oneNightErciyes=context.window.TOURS.find(t=>t.id==='erciyes-kayak-turu-1-gece-2-gun');
+assert.ok(context.oneNightErciyes);
+assert.equal(context.oneNightErciyes.price,'4.499 TL');
+assert.equal(context.oneNightErciyes.deposit,1500);
+assert.equal(context.oneNightErciyes.type,'Konaklamalı');
+assert.equal(context.oneNightErciyes.hotels.length,1);
+assert.equal(context.oneNightErciyes.hotels[0].price,4499);
+assert.deepEqual(Array.from(context.oneNightErciyes.dates.split('•'),piece=>day(explicit(piece,2026,12,3))),[
+ '2026-12-19','2026-12-23','2026-12-26','2027-01-02','2027-01-06','2027-01-09','2027-01-13','2027-01-16',
+ '2027-01-20','2027-01-23','2027-01-27','2027-01-30','2027-02-03','2027-02-06','2027-02-10','2027-02-13'
+]);
+assert.ok(context.window.TOURS.some(t=>t.id==='kayak-egitimi-dahil-erciyes-turu'&&t.price==='5.999 TL'));
+console.log('One-night Erciyes: 16 dates, 2026–2027 season, price, deposit and separate overnight products verified.');

@@ -1,5 +1,6 @@
 // Tour-specific promises belong here so regeneration preserves them.
 const overnightTours = new Set([
+  'erciyes-kayak-turu-1-gece-2-gun.html',
   'kayak-egitimi-dahil-erciyes-turu.html',
   'buyuk-bati-karadeniz.html', 'dogu-ekspresi.html',
   'kadim-topraklar-turu.html', 'sonbahar-ozel-bati-karadeniz.html'

@@ -56,3 +56,37 @@ window.TOURS.push({
   ],
   "excluded": "Teleferik, kayak ve kızak ücretleri; öğle ve akşam yemekleri."
 });
+
+window.TOURS.push({
+  "id": "erciyes-kayak-turu-1-gece-2-gun",
+  "badge": "1 Gece 2 Gün",
+  "type": "Konaklamalı",
+  "title": "Erciyes Kayak Turu – 1 Gece 2 Gün",
+  "subtitle": "Erciyes Kayak Merkezi • X Premium Otel • Temel Kayak Eğitimi",
+  "price": "4.499 TL",
+  "deposit": 1500,
+  "duration": "1 Gece 2 Gün",
+  "departure": "Mersin • Tarsus • Adana",
+  "dates": "19–20 Aralık 2026 • 23–24 Aralık 2026 • 26–27 Aralık 2026 • 02–03 Ocak 2027 • 06–07 Ocak 2027 • 09–10 Ocak 2027 • 13–14 Ocak 2027 • 16–17 Ocak 2027 (Sömestr) • 20–21 Ocak 2027 (Sömestr) • 23–24 Ocak 2027 (Sömestr) • 27–28 Ocak 2027 (Sömestr) • 30–31 Ocak 2027 (Sömestr) • 03–04 Şubat 2027 • 06–07 Şubat 2027 • 10–11 Şubat 2027 • 13–14 Şubat 2027",
+  "summary": "X Premium Otel Kayseri’de 1 gece konaklamalı, temel kayak eğitimi dahil Erciyes turu. Her tarih 14 kişiyle sınırlıdır; ulaşım 19+1 Mercedes-Benz Sprinter ile sağlanır.",
+  "route": "Erciyes Kayak Merkezi, Kayseri.",
+  "included": "Temel Kayak Eğitimi, Gidiş Dönüş Ulaşım, Kayak Merkezi Transferi, 1 Gece Otel Konaklaması, 1 Sabah Kahvaltısı (Otelde), 1618 No.lu Seyahat Sigortası, Araç İçi Sıcak İkram, Rehberlik Hizmeti.",
+  "excluded": "Teleferik, Kayak ve Kızak Ücretleri; Öğle ve Akşam Yemekleri.",
+  "image": "/assets/tours/erciyes-kayak-turu-1-gece-2-gun-cover.webp",
+  "detailUrl": "erciyes-kayak-turu-1-gece-2-gun.html",
+  "hotels": [
+    {
+      "name": "X Premium Otel Kayseri",
+      "price": 4499
+    }
+  ],
+  "capacity": 14,
+  "vehicle": "19+1 Mercedes-Benz Sprinter",
+  "balanceDaysBefore": 2,
+  "childDiscount": {
+    "minAge": 7,
+    "maxAge": 11,
+    "amount": 500,
+    "requiredAdults": 2
+  }
+});

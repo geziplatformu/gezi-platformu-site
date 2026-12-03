@@ -1,6 +1,6 @@
 {
   "adana-cikisli-turlar.html": {
-    "hash": "ef016e103760632a244b4ecfe24562055a563342003ec0c7587fad5e854bfee6",
+    "hash": "c7ef45e8a28fdc0aa6c1e34510ac4168df2659ca8c4a0c7b17670dc653496eab",
     "lastmod": "2026-12-03"
   },
   "baskonus-menzelet-ali-kayasi.html": {
@@ -16,8 +16,12 @@
     "lastmod": "2026-11-29"
   },
   "dogu-ekspresi.html": {
-    "hash": "ad26f0572f64a807700a3e10c9fb270048ccc670b7f6ed21d4eec54921106ffb",
-    "lastmod": "2026-11-29"
+    "hash": "4ccaa296600a03fff4fd904ae34421bd5eca07d946b772e22cb966084de39691",
+    "lastmod": "2026-12-03"
+  },
+  "erciyes-kayak-turu-1-gece-2-gun.html": {
+    "hash": "a16aa38d7831707ff2614a7ca2a720084269db1f7009dbac6cdf3fa7e01e146f",
+    "lastmod": "2026-12-03"
   },
   "gezi-rehberi.html": {
     "hash": "601ca6112a83ac76a0af549d2772f5e0a7ad8402ff0c01f53e46c7b1e8a1a1ab",
@@ -128,7 +132,7 @@
     "lastmod": "2026-11-15"
   },
   "index.html": {
-    "hash": "38a4aa22b0d0844deccab0f9d8699bf97c3fddda855abed045c84d36b027b86b",
+    "hash": "37cc8ef041262a70f4e4e1ca888cba79cf283dd001357fbdac94af2404948335",
     "lastmod": "2026-12-03"
   },
   "iptal-iade.html": {
@@ -136,7 +140,7 @@
     "lastmod": "2026-11-15"
   },
   "kayak-egitimi-dahil-erciyes-turu.html": {
-    "hash": "c259c7e3671bd01ab95fd2e9fe8ccef1f311525cb802f8dcef28c19ee116512f",
+    "hash": "cb0f01b96e15f241d1a0eff7d0dae2f2a2725a4f31338eee83e05db69591a239",
     "lastmod": "2026-12-03"
   },
   "kayseri-doga-turu.html": {
@@ -152,7 +156,7 @@
     "lastmod": "2026-11-29"
   },
   "mersin-cikisli-turlar.html": {
-    "hash": "1528dde0f1107e22daeb561bcabb186d703336cb8bfb25f9a2c99baf008ac33c",
+    "hash": "87ab1ced2e37b04c3ab21a1c34da40cc25de8e72f16574e08301dd2f6326a8a2",
     "lastmod": "2026-12-03"
   },
   "mesafeli-satis-sozlesmesi.html": {
@@ -172,8 +176,8 @@
     "lastmod": "2026-11-29"
   },
   "somestr-ozel-buyuk-bati-karadeniz-turu.html": {
-    "hash": "2a0a14d3b469b55e68f5ed0bbe26dd246962be25084b09098cc656639a0ce3b4",
-    "lastmod": "2026-11-29"
+    "hash": "18ffdb3cddc4618c7bc789d3177e809eafb7d6737a9e5e9300cd6b341a5b9ad2",
+    "lastmod": "2026-12-03"
   },
   "sss.html": {
     "hash": "4be72ff71f5701f277b5165ea151d32d3ad5d7d969b6388d277e0f009e284189",
@@ -184,7 +188,7 @@
     "lastmod": "2026-11-15"
   },
   "tur-rotalari.html": {
-    "hash": "ad848440fded3f3e8ffb8f5fa6a5932bd310dc8d2a0b6c98b1942dacc66efe7c",
+    "hash": "8b6e302296e644d766f16cd541f9b6e7f9e2b49017d6e170796a08ad379fe2ce",
     "lastmod": "2026-12-03"
   },
   "tursab-dogrulama.html": {
