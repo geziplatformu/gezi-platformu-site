@@ -1,6 +1,7 @@
 (()=>{
   const stage=document.getElementById('logoStage');
-  if(!stage)return;
+  if(!stage||stage.dataset.logoAnimationStarted)return;
+  stage.dataset.logoAnimationStarted='1';
   stage.classList.remove('done','v2-done','v3-done','v4-done');
   stage.querySelectorAll('.season-intro,.logo-letters,.logo-v2,.logo-v3,.logo-v4').forEach(el=>el.remove());
 
@@ -14,20 +15,20 @@
     .logo-stage .brand-logo{opacity:0!important;z-index:12!important;animation:none!important;transform:scale(.98)!important;filter:blur(2px)!important;transition:opacity .42s ease,transform .55s ease,filter .42s ease!important}
     .logo-stage.v4-done .brand-logo{opacity:1!important;transform:scale(1)!important;filter:none!important}
     .logo-v4{position:absolute;inset:0;z-index:5;pointer-events:none;transform-style:preserve-3d}
-    .logo-v4-bg{position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 10px 28px rgba(21,32,37,.12)}
     .logo-v4-shard{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter,opacity;animation:v4ShardIn 4.05s cubic-bezier(.14,.76,.2,1) both}
-    .logo-v4-shard img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+    .logo-v4-shard img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;clip-path:circle(33.5% at 50% 50%);background:transparent}
     .logo-v4-shard.tl{--sx:-165%;--sy:-145%;--rz:-20deg;--rx:16deg;--ry:-24deg;clip-path:polygon(0 0,50% 0,50% 50%,0 50%)}
     .logo-v4-shard.tr{--sx:165%;--sy:-145%;--rz:20deg;--rx:14deg;--ry:24deg;clip-path:polygon(50% 0,100% 0,100% 50%,50% 50%)}
     .logo-v4-shard.bl{--sx:-165%;--sy:145%;--rz:18deg;--rx:-14deg;--ry:-24deg;clip-path:polygon(0 50%,50% 50%,50% 100%,0 100%)}
     .logo-v4-shard.br{--sx:165%;--sy:145%;--rz:-18deg;--rx:-16deg;--ry:24deg;clip-path:polygon(50% 50%,100% 50%,100% 100%,50% 100%)}
     @keyframes v4ShardIn{0%{opacity:0;transform:translate3d(var(--sx),var(--sy),520px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.58);filter:blur(8px) saturate(.65)}15%{opacity:1}74%{transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1.035);filter:blur(0) saturate(1.14)}88%{transform:scale(.995)}100%{opacity:1;transform:none;filter:none}}
 
-    .logo-v4-blank{position:absolute;z-index:8;background:#fff;border-radius:999px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+    .logo-v4-blank{position:absolute;z-index:8;background:#fff;border-radius:999px;box-shadow:none;opacity:0;animation:gpBlankReveal 4.05s linear both}
+    @keyframes gpBlankReveal{0%,70%{opacity:0}85%,100%{opacity:1}}
     .logo-v4-blank.top{left:26%;top:38%;width:48%;height:11%}
     .logo-v4-blank.bottom{left:18%;top:50%;width:64%;height:11.5%}
 
-    .logo-v4-effects{position:absolute;inset:0;z-index:9;border-radius:50%;overflow:hidden}
+    .logo-v4-effects{position:absolute;inset:0;z-index:9;clip-path:circle(33.5% at 50% 50%);overflow:hidden}
     .fxq{position:absolute;width:50%;height:50%;overflow:hidden}.fxq.spring{left:0;top:0}.fxq.summer{right:0;top:0}.fxq.autumn{left:0;bottom:0}.fxq.winter{right:0;bottom:0}
     .flake,.leaf,.blossom{position:absolute;display:block;user-select:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
     .flake{top:-16%;color:#fff;font-size:clamp(7px,2vw,13px);animation:v4snow 1.45s linear infinite}.flake:nth-child(1){left:9%;animation-delay:-.2s}.flake:nth-child(2){left:28%;animation-delay:-1.1s}.flake:nth-child(3){left:49%;animation-delay:-.55s}.flake:nth-child(4){left:68%;animation-delay:-.9s}.flake:nth-child(5){left:86%;animation-delay:-.35s}
@@ -51,7 +52,6 @@
   v4.className='logo-v4';
   v4.setAttribute('aria-hidden','true');
   v4.innerHTML=`
-    <div class="logo-v4-bg"></div>
     <div class="logo-v4-shard tl"><img src="assets/gezi-platformu-logo.webp" alt=""></div>
     <div class="logo-v4-shard tr"><img src="assets/gezi-platformu-logo.webp" alt=""></div>
     <div class="logo-v4-shard bl"><img src="assets/gezi-platformu-logo.webp" alt=""></div>
@@ -66,7 +66,6 @@
   stage.insertBefore(v4,finalLogo);
 
   const src=new Image();
-  src.src='assets/gezi-platformu-logo.webp';
   src.onload=()=>{
     const W=src.naturalWidth,H=src.naturalHeight;
     const master=document.createElement('canvas');master.width=W;master.height=H;
@@ -100,8 +99,9 @@
     });
   };
 
+  src.src='assets/gezi-platformu-logo.webp';
   window.setTimeout(()=>{
-    stage.classList.add('v4-done');
+    stage.classList.add('v4-done','done');
     window.setTimeout(()=>v4.remove(),560);
   },5000);
 })();
