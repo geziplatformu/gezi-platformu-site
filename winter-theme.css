@@ -84,3 +84,14 @@ html:not([data-site-theme="dark"]) .gp-winter-page .guide-article {
   border:1px solid #e7e9ea;
   border-radius:24px;
 }
+
+/* Highlight the actual menu destination, including guide article pages. */
+html:not([data-site-theme="dark"]) .gp-winter-page .main-nav a {
+  background:var(--soft,#f7f8f8);
+  color:var(--ink,#152025);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .main-nav a.active,
+html:not([data-site-theme="dark"]) .gp-winter-page .main-nav a[aria-current="page"] {
+  background:var(--ink,#152025);
+  color:#fff;
+}
