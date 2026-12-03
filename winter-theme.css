@@ -1,0 +1,86 @@
+/* Shared winter background for visitor pages; content panels retain the light palette. */
+html:not([data-site-theme="dark"]) body.gp-winter-page {
+  --winter-background:#1b2a38;
+  --winter-heading:#f3f7fb;
+  --winter-muted:#c6d2dd;
+  background:var(--winter-background);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .site-header,
+html:not([data-site-theme="dark"]) .gp-winter-page .tours-section,
+html:not([data-site-theme="dark"]) .gp-winter-page .google-reviews-section,
+html:not([data-site-theme="dark"]) .gp-winter-page .instagram-section,
+html:not([data-site-theme="dark"]) .gp-winter-page .tursab-membership-wrap,
+html:not([data-site-theme="dark"]) .gp-winter-page .faq-section,
+html:not([data-site-theme="dark"]) .gp-winter-page .guide-intro {
+  background:var(--winter-background);
+  border-color:rgba(222,235,247,.16);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .welcome-script {
+  color:var(--winter-heading);
+  text-shadow:none;
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .section-heading {
+  color:var(--winter-heading);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .section-heading p:not(.eyebrow) {
+  color:var(--winter-muted);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .section-heading .eyebrow {color:#9be3bb}
+html:not([data-site-theme="dark"]) .gp-winter-page .section-heading .google-color {color:#9cc9ff}
+html:not([data-site-theme="dark"]) .gp-winter-page .section-heading .instagram-color {color:#f5a9d0}
+html:not([data-site-theme="dark"]) .gp-winter-page .filter-btn {
+  background:#263c4d;
+  color:#e3edf6;
+  border-color:#526a7c;
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .filter-btn.active {
+  background:#fff;
+  color:#152025;
+  border-color:#fff;
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .tour-card {
+  background:#fff;
+  box-shadow:0 14px 42px rgba(0,0,0,.18);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .google-reviews-footer p {color:var(--winter-muted)}
+html:not([data-site-theme="dark"]) .gp-winter-page .google-reviews-footer p.ready {color:#9be3bb}
+html:not([data-site-theme="dark"]) .gp-winter-page .google-reviews-footer p.error {color:#f5bd98}
+html:not([data-site-theme="dark"]) .gp-winter-page .site-footer,
+html:not([data-site-theme="dark"]) .gp-winter-page .seo-site-nav {
+  color:var(--winter-muted);
+  border-color:rgba(222,235,247,.16);
+}
+
+/* Text outside white content panels sits on the winter background. */
+html:not([data-site-theme="dark"]) .gp-winter-page .detail-title,
+html:not([data-site-theme="dark"]) .gp-winter-page .detail-back,
+html:not([data-site-theme="dark"]) .gp-winter-page .back-link,
+html:not([data-site-theme="dark"]) .gp-winter-page .faq-hero,
+html:not([data-site-theme="dark"]) .gp-winter-page .guide-list-head,
+html:not([data-site-theme="dark"]) .gp-winter-page .no-results,
+html:not([data-site-theme="dark"]) .gp-winter-page .seo-hero,
+html:not([data-site-theme="dark"]) .gp-winter-page .wrap>.top .back,
+html:not([data-site-theme="dark"]) .gp-winter-page .wrap>.top .brand {
+  color:var(--winter-heading);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .faq-hero p:not(.eyebrow),
+html:not([data-site-theme="dark"]) .gp-winter-page .guide-list-head>p,
+html:not([data-site-theme="dark"]) .gp-winter-page .seo-hero p:not(.eyebrow),
+html:not([data-site-theme="dark"]) .gp-winter-page .legal-footer,
+html:not([data-site-theme="dark"]) .gp-winter-page .legal-footer a,
+html:not([data-site-theme="dark"]) .gp-winter-page .foot {
+  color:var(--winter-muted);
+}
+html:not([data-site-theme="dark"]) .gp-winter-page .faq-hero .eyebrow,
+html:not([data-site-theme="dark"]) .gp-winter-page .seo-hero .eyebrow {color:#9be3bb}
+html:not([data-site-theme="dark"]) .gp-winter-page .city-nav a {color:#152025}
+
+/* Long guide articles keep a paper surface and their existing text colors. */
+html:not([data-site-theme="dark"]) .gp-winter-page .guide-article {
+  margin-top:24px;
+  margin-bottom:36px;
+  padding:0 clamp(16px,3vw,32px) 32px;
+  background:#fff;
+  border:1px solid #e7e9ea;
+  border-radius:24px;
+}
