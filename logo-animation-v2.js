@@ -16,7 +16,7 @@
     .logo-stage.v4-done .brand-logo{opacity:1!important;transform:scale(1)!important;filter:none!important}
     .logo-v4{position:absolute;inset:0;z-index:5;pointer-events:none;transform-style:preserve-3d}
     .logo-v4-shard{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter,opacity;animation:v4ShardIn 4.05s cubic-bezier(.14,.76,.2,1) both}
-    .logo-v4-shard img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;clip-path:circle(33.5% at 50% 50%);background:transparent}
+    .logo-v4-shard img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;clip-path:ellipse(32.95% 33.3% at 50% 47.5%);background:transparent}
     .logo-v4-shard.tl{--sx:-165%;--sy:-145%;--rz:-20deg;--rx:16deg;--ry:-24deg;clip-path:polygon(0 0,50% 0,50% 50%,0 50%)}
     .logo-v4-shard.tr{--sx:165%;--sy:-145%;--rz:20deg;--rx:14deg;--ry:24deg;clip-path:polygon(50% 0,100% 0,100% 50%,50% 50%)}
     .logo-v4-shard.bl{--sx:-165%;--sy:145%;--rz:18deg;--rx:-14deg;--ry:-24deg;clip-path:polygon(0 50%,50% 50%,50% 100%,0 100%)}
@@ -28,7 +28,7 @@
     .logo-v4-blank.top{left:26%;top:38%;width:48%;height:11%}
     .logo-v4-blank.bottom{left:18%;top:50%;width:64%;height:11.5%}
 
-    .logo-v4-effects{position:absolute;inset:0;z-index:9;clip-path:circle(33.5% at 50% 50%);overflow:hidden}
+    .logo-v4-effects{position:absolute;inset:0;z-index:9;clip-path:ellipse(32.95% 33.3% at 50% 47.5%);overflow:hidden}
     .fxq{position:absolute;width:50%;height:50%;overflow:hidden}.fxq.spring{left:0;top:0}.fxq.summer{right:0;top:0}.fxq.autumn{left:0;bottom:0}.fxq.winter{right:0;bottom:0}
     .flake,.leaf,.blossom{position:absolute;display:block;user-select:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
     .flake{top:-16%;color:#fff;font-size:clamp(7px,2vw,13px);animation:v4snow 1.45s linear infinite}.flake:nth-child(1){left:9%;animation-delay:-.2s}.flake:nth-child(2){left:28%;animation-delay:-1.1s}.flake:nth-child(3){left:49%;animation-delay:-.55s}.flake:nth-child(4){left:68%;animation-delay:-.9s}.flake:nth-child(5){left:86%;animation-delay:-.35s}
