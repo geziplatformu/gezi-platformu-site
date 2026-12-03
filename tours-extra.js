@@ -90,3 +90,23 @@ window.TOURS.push({
     "requiredAdults": 2
   }
 });
+
+window.TOURS.push({
+  "id": "yedikuyular-baskonus-kar-turu",
+  "badge": "Kar Turu",
+  "type": "Günübirlik",
+  "title": "Yedikuyular Kayak Merkezi & Başkonuş Yaylası Kar Turu",
+  "subtitle": "Yedikuyular Kayak Merkezi • Başkonuş Yaylası • Maraş Dondurmacısı",
+  "price": "2.000₺",
+  "deposit": 1000,
+  "scheduleYear": 2027,
+  "duration": "Günübirlik",
+  "departure": "Mersin • Adana",
+  "dates": "09 Ocak 2027 Cumartesi • 10 Ocak 2027 Pazar • 14 Ocak 2027 Perşembe • 16 Ocak 2027 Cumartesi • 17 Ocak 2027 Pazar • 21 Ocak 2027 Perşembe • 23 Ocak 2027 Cumartesi • 24 Ocak 2027 Pazar • 28 Ocak 2027 Perşembe • 30 Ocak 2027 Cumartesi • 31 Ocak 2027 Pazar",
+  "summary": "Bir günde hem kayak heyecanı hem de masalsı bir doğa deneyimi. Çocuklu ailelere uygundur.",
+  "route": "Yedikuyular Kayak Merkezi • Başkonuş Yaylası • Maraş Dondurmacısı",
+  "included": "Gidiş-dönüş araç ile ulaşım, rehberlik ve refakat hizmeti, koltuk sigortası, park giriş ücretleri.",
+  "excluded": "Öğle yemeği, teleferik, kayak, kızak vb.",
+  "image": "https://i.ibb.co/qM3d5NxW/Karl-Yedikuyular-Kayak-Merkezi-Manzaras-044953.png",
+  "detailUrl": "yedikuyular-baskonus-kar-turu.html"
+});
