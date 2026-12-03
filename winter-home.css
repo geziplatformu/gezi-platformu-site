@@ -1,0 +1,50 @@
+/* Seasonal homepage background; cards retain the existing light palette. */
+html:not([data-site-theme="dark"]) body.gp-winter-home {
+  --winter-background:#1b2a38;
+  --winter-heading:#f3f7fb;
+  --winter-muted:#c6d2dd;
+  background:var(--winter-background);
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .site-header,
+html:not([data-site-theme="dark"]) .gp-winter-home .tours-section,
+html:not([data-site-theme="dark"]) .gp-winter-home .google-reviews-section,
+html:not([data-site-theme="dark"]) .gp-winter-home .instagram-section,
+html:not([data-site-theme="dark"]) .gp-winter-home .tursab-membership-wrap {
+  background:var(--winter-background);
+  border-color:rgba(222,235,247,.16);
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .welcome-script {
+  color:var(--winter-heading);
+  text-shadow:none;
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .section-heading {
+  color:var(--winter-heading);
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .section-heading p:not(.eyebrow) {
+  color:var(--winter-muted);
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .section-heading .eyebrow {color:#9be3bb}
+html:not([data-site-theme="dark"]) .gp-winter-home .section-heading .google-color {color:#9cc9ff}
+html:not([data-site-theme="dark"]) .gp-winter-home .section-heading .instagram-color {color:#f5a9d0}
+html:not([data-site-theme="dark"]) .gp-winter-home .filter-btn {
+  background:#263c4d;
+  color:#e3edf6;
+  border-color:#526a7c;
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .filter-btn.active {
+  background:#fff;
+  color:#152025;
+  border-color:#fff;
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .tour-card {
+  background:#fff;
+  box-shadow:0 14px 42px rgba(0,0,0,.18);
+}
+html:not([data-site-theme="dark"]) .gp-winter-home .google-reviews-footer p {color:var(--winter-muted)}
+html:not([data-site-theme="dark"]) .gp-winter-home .google-reviews-footer p.ready {color:#9be3bb}
+html:not([data-site-theme="dark"]) .gp-winter-home .google-reviews-footer p.error {color:#f5bd98}
+html:not([data-site-theme="dark"]) .gp-winter-home .site-footer,
+html:not([data-site-theme="dark"]) .gp-winter-home .seo-site-nav {
+  color:var(--winter-muted);
+  border-color:rgba(222,235,247,.16);
+}
