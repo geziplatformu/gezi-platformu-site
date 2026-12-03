@@ -136,7 +136,6 @@ for(const f of files){
  if(f==='tur-rotalari.html')html=html.replace(/<main\b[\s\S]*?<\/main>/,discovery.routeMain);
  if(f==='index.html'){
   html=html.replace('<h1>Güncel Kültür, Tatil, Doğa ve Kış Turlarımız</h1>','<h1>Mersin Çıkışlı Günübirlik ve Konaklamalı Turlar</h1>');
-  html=html.replace('</main>',discovery.home+'</main>');
  }
  if(f==='hakkimizda.html')html=html.replace('</main>',discovery.about+'</main>');
  const fact=facts.find(t=>t.detailUrl===f);
