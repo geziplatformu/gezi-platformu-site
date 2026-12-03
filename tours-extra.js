@@ -31,7 +31,7 @@ window.TOURS.push({
   "id": "kayak-egitimi-dahil-erciyes-turu",
   "badge": "Kayak Eğitimi Dahil",
   "type": "Konaklamalı",
-  "title": "Kayak Eğitimi Dahil Erciyes Turu",
+  "title": "Erciyes Kayak Turu – 2 Gece 2 Gün",
   "subtitle": "Erciyes Kayak Merkezi • Temel Kayak Eğitimi • 2 Otel Seçeneği",
   "price": "5.999 TL",
   "startingPrice": true,
@@ -72,7 +72,7 @@ window.TOURS.push({
   "route": "Erciyes Kayak Merkezi, Kayseri.",
   "included": "Temel Kayak Eğitimi, Gidiş Dönüş Ulaşım, Kayak Merkezi Transferi, 1 Gece Otel Konaklaması, 1 Sabah Kahvaltısı (Otelde), 1618 No.lu Seyahat Sigortası, Araç İçi Sıcak İkram, Rehberlik Hizmeti.",
   "excluded": "Teleferik, Kayak ve Kızak Ücretleri; Öğle ve Akşam Yemekleri.",
-  "image": "/assets/tours/erciyes-kayak-turu-1-gece-2-gun-cover.webp",
+  "image": "/assets/tours/erciyes-kayak-turu-1-gece-2-gun-cover-clean.webp",
   "detailUrl": "erciyes-kayak-turu-1-gece-2-gun.html",
   "hotels": [
     {
