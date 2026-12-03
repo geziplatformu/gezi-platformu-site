@@ -32,23 +32,19 @@ window.TOURS.push({
   "badge": "Kayak Eğitimi Dahil",
   "type": "Konaklamalı",
   "title": "Kayak Eğitimi Dahil Erciyes Turu",
-  "subtitle": "Erciyes Kayak Merkezi • Temel Kayak Eğitimi • 3 Otel Seçeneği",
-  "price": "5.499 TL",
+  "subtitle": "Erciyes Kayak Merkezi • Temel Kayak Eğitimi • 2 Otel Seçeneği",
+  "price": "5.999 TL",
   "startingPrice": true,
   "deposit": 2000,
   "duration": "2 Gece 2 Tam Gün",
   "departure": "Mersin • Tarsus • Adana",
   "dates": "25–27 Aralık 2026 • 30 Aralık 2026–01 Ocak 2027 (YILBAŞI ÖZEL) • 01–03 Ocak 2027 • 08–10 Ocak 2027 • 15–17 Ocak 2027 • 22–24 Ocak 2027 (Sömestr Özel) • 26–28 Ocak 2027 (Sömestr Haftaiçi) • 29–31 Ocak 2027 (Sömestr Özel) • 02–04 Şubat 2027 (Sömestr Haftaiçi) • 05–07 Şubat 2027 (Sömestr Özel) • 12–14 Şubat 2027 • 19–21 Şubat 2027",
-  "summary": "Temel kayak eğitimi dahil, 2 gece konaklamalı Erciyes turu. Park Otel, X Premium Otel ve Dedeman Otel Kayseri seçenekleriyle 2 tam gün.",
+  "summary": "Temel kayak eğitimi dahil, 2 gece konaklamalı Erciyes turu. X Premium Otel ve Dedeman Otel Kayseri seçenekleriyle 2 tam gün.",
   "route": "Erciyes Kayak Merkezi, Kayseri.",
-  "included": "Temel Kayak Eğitimi, Gece Kayağı, Ücretsiz Shuttle Transferi, Ulaşım, 2 Gece Otel Konaklaması, 2 Sabah kahvaltı (Otelde), 1 Akşam Yemeği (Otel), Zorunlu Seyahat Sigortası, Araç içi sıcak ikram, Profesyonel Rehberlik Hizmeti.",
+  "included": "Temel Kayak Eğitimi, Gece Kayağı için Ücretsiz Shuttle Transferi, Ulaşım, 2 Gece Otel Konaklaması, 2 Sabah kahvaltı (Otelde), Zorunlu Seyahat Sigortası, Araç içi sıcak ikram, Profesyonel Rehberlik Hizmeti.",
   "image": "/assets/tours/kayak-egitimi-dahil-erciyes-turu-cover.webp",
   "detailUrl": "kayak-egitimi-dahil-erciyes-turu.html",
   "hotels": [
-    {
-      "name": "Park Otel Kayseri",
-      "price": 5499
-    },
     {
       "name": "X Premium Otel Kayseri",
       "price": 5999
@@ -57,5 +53,6 @@ window.TOURS.push({
       "name": "Dedeman Otel Kayseri",
       "price": 9499
     }
-  ]
+  ],
+  "excluded": "Teleferik, kayak ve kızak ücretleri; öğle ve akşam yemekleri."
 });
