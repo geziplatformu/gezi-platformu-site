@@ -1,0 +1,46 @@
+#gp-home-share {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  border: 1px solid #60736b;
+  border-radius: 16px;
+  background: #141b19;
+  color: #f4f8f6;
+}
+#gp-home-share::backdrop { background: rgb(0 0 0 / 72%); }
+#gp-home-share header,
+#gp-home-share .gp-share-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#gp-home-share h2 { margin: 0; color: inherit; font-size: 1.1rem; }
+#gp-home-share img {
+  display: block;
+  width: min(100%, clamp(126px, 25dvh, 225px));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 12px auto;
+  border-radius: 10px;
+}
+#gp-home-share p { margin: 8px 0; font-size: .9rem; color: #e3efe7; }
+#gp-home-share .gp-share-actions { display: grid; gap: 6px; }
+#gp-home-share button,
+#gp-home-share a,
+#gp-home-share input {
+  box-sizing: border-box;
+  border: 1px solid #60736b;
+  border-radius: 8px;
+  padding: 8px;
+  background: #24352e;
+  color: #f4f8f6;
+  font: inherit;
+  font-size: .9rem;
+}
+#gp-home-share button, #gp-home-share a { cursor: pointer; text-align: center; }
+#gp-home-share [data-share-story] { background: #006b43; }
+#gp-home-share input { min-width: 0; flex: 1; }
+#gp-home-share :focus-visible { outline: 2px solid #b8f1ce; outline-offset: 2px; }
+#gp-home-share [role="status"]:empty { display: none; }
