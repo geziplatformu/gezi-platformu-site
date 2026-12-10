@@ -17,6 +17,16 @@
       "permanent": true
     },
     {
+      "source": "/camliyayla-doga-turu.html",
+      "destination": "/#turlar",
+      "permanent": false
+    },
+    {
+      "source": "/osmaniye-doga-turu.html",
+      "destination": "/#turlar",
+      "permanent": false
+    },
+    {
       "source": "/post/yi%CC%87rce-kayin-ormani",
       "destination": "/gezi-rehberi/yirce-kayin-ormanlari-gezi-rehberi.html",
       "permanent": true
