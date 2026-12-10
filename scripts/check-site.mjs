@@ -32,6 +32,8 @@ const seoErrors=[];
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const sitemapUrls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const titles=new Set();let trips=0;
+const tourShareImages=JSON.parse(fs.readFileSync(path.join(root,'scripts/tour-share-images.json'),'utf8'));
+const sharePaths=new Set();
 for(const file of files){
  const rel=path.relative(root,file),html=fs.readFileSync(file,'utf8'),url=origin+(rel==='index.html'?'/':'/'+rel);
  const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
@@ -53,7 +55,18 @@ for(const file of files){
   let graph;try{graph=JSON.parse(raw)['@graph']}catch{seoErrors.push(`${rel}: invalid JSON-LD`);continue}
   const ids=graph.map(x=>x['@id']);if(new Set(ids).size!==ids.length)seoErrors.push(`${rel}: duplicate schema IDs`);
   const trip=graph.find(x=>x['@type']==='TouristTrip');
-  if(trip){trips++;if(!trip.provider?.name)seoErrors.push(`${rel}: missing tour provider`);for(const offer of trip.offers||[])if(!/^\d+(\.\d+)?$/.test(offer.price)||offer.priceCurrency!=='TRY')seoErrors.push(`${rel}: invalid price`)}
+  if(trip){
+   const share=tourShareImages[rel];
+   if(!share)seoErrors.push(`${rel}: missing social preview asset`);
+   else {
+    const expected=origin+share.path;
+    for(const [attr,key,value] of [['property','og:image',expected],['property','og:image:secure_url',expected],['name','twitter:image',expected],['property','og:image:type','image/jpeg'],['property','og:image:width',share.width],['property','og:image:height',share.height]])if(!html.includes(`<meta ${attr}="${key}" content="${value}">`))seoErrors.push(`${rel}: incorrect ${key}`);
+    if(sharePaths.has(share.path))seoErrors.push(`${rel}: duplicate share image`);sharePaths.add(share.path);
+    const asset=path.join(root,share.path.slice(1));
+    if(!fs.existsSync(asset)||!fs.readFileSync(asset).subarray(0,3).equals(Buffer.from([255,216,255])))seoErrors.push(`${rel}: social preview is not a local JPEG`);
+    if(trip.image!==share.source)seoErrors.push(`${rel}: social preview does not match the tour cover`);
+   }
+   trips++;if(!trip.provider?.name)seoErrors.push(`${rel}: missing tour provider`);for(const offer of trip.offers||[])if(!/^\d+(\.\d+)?$/.test(offer.price)||offer.priceCurrency!=='TRY')seoErrors.push(`${rel}: invalid price`)}
   const article=graph.find(x=>x['@type']==='BlogPosting');if(rel.startsWith('gezi-rehberi/')&&(!article?.author?.url||!article.publisher?.name||!article.mainEntityOfPage?.['@id']))seoErrors.push(`${rel}: incomplete article identity`);
  }
  for(const m of html.matchAll(/(?:href|src)="([^"?#]+)(?:[?#][^"]*)?"/g)){

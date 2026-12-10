@@ -9,6 +9,7 @@ import {applyWinterTheme} from './winter-markup.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const origin='https://www.geziplatformuu.com';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const tourShareImages=JSON.parse(read('scripts/tour-share-images.json'));
 const write=(f,s)=>{if(!fs.existsSync(path.join(root,f))||read(f)!==s)fs.writeFileSync(path.join(root,f),s)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#\d+|#x[\da-f]+);/gi,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'"}[x]??String.fromCodePoint(x[2]==='x'?parseInt(x.slice(3),16):parseInt(x.slice(2)))));
@@ -206,7 +207,15 @@ for(const f of files){
  doc=parse(html);
  const cover=one(main,n=>cls(n,'tour-detail-cover')||cls(n,'detail-hero')||cls(n,'guide-hero'));
  const image=f==='index.html'?'/assets/gezi-platformu-paylasim-logo.jpg':f.endsWith('-cikisli-turlar.html')?'/assets/tours/dogu-ekspresi-cover.avif':one(cover||main,n=>n.tag==='img'&&n.attrs.src)?.attrs.src||'/assets/gezi-platformu-logo.webp';
- html=replaceMeta(html,'og:image',absolute(image),true);html=replaceMeta(html,'twitter:image',absolute(image));
+ // Share previews must use a small, same-origin JPEG instead of external/AVIF/WebP covers.
+ // Keep the page's visual cover and structured data unchanged.
+ const tourShare=tourFiles.has(f)?tourShareImages[f]:null;
+ if(tourFiles.has(f)&&(!tourShare||tourShare.source!==absolute(image)||!fs.existsSync(path.join(root,tourShare.path.slice(1)))))throw new Error(f+': missing or outdated tour share JPEG; regenerate tour-share images');
+ const shareImage=tourShare?absolute(tourShare.path):absolute(image);
+ html=replaceMeta(html,'og:image',shareImage,true);html=replaceMeta(html,'twitter:image',shareImage);
+ if(tourShare){
+  for(const [key,value,property] of [['og:image:secure_url',shareImage,true],['og:image:type','image/jpeg',true],['og:image:width',tourShare.width,true],['og:image:height',tourShare.height,true],['og:image:alt',info.name,true],['twitter:image:alt',info.name]])html=replaceMeta(html,key,value,property);
+ }
  if(f==='index.html'){
   for(const [key,value,property] of [['og:image:secure_url',absolute(image),true],['og:image:type','image/jpeg',true],['og:image:width','640',true],['og:image:height','640',true],['og:image:alt','Gezi Platformu - Dört Mevsim Gezi logosu',true],['twitter:image:alt','Gezi Platformu - Dört Mevsim Gezi logosu']])html=replaceMeta(html,key,value,property);
  }
