@@ -27,7 +27,7 @@ console.log(`${files.length} HTML dosyası ve ${guides} rehber kontrol edildi.`)
 // Crawlability is checked against raw HTML, without running client-side scripts.
 const origin='https://www.geziplatformuu.com';
 const nonIndexable=new Set(['404.html','sepet.html','rezervasyon.html']);
-const hiddenFiles=new Set(['camliyayla-doga-turu.html','osmaniye-doga-turu.html','yirce-kayin-ormanlari-doga-turu.html','kadim-topraklar-turu.html','sonbahar-ozel-bati-karadeniz.html','sivas-divrigi-turu.html','aladaglar-doga-turu.html','nemrut-rumkale-gaziantep-turu.html']);
+const hiddenFiles=new Set(['baskonus-menzelet-ali-kayasi.html','camliyayla-doga-turu.html','osmaniye-doga-turu.html','yirce-kayin-ormanlari-doga-turu.html','kadim-topraklar-turu.html','sonbahar-ozel-bati-karadeniz.html','sivas-divrigi-turu.html','aladaglar-doga-turu.html','nemrut-rumkale-gaziantep-turu.html']);
 const seoErrors=[];
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const sitemapUrls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);

@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/baskonus-menzelet-ali-kayasi.html",
+      "destination": "/#turlar",
+      "permanent": false
+    },
+    {
       "source": "/camliyayla-doga-turu.html",
       "destination": "/#turlar",
       "permanent": false
