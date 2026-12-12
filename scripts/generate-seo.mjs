@@ -140,7 +140,7 @@ for(const f of files){
  html=html.replace(/\n?<section\b[^>]*id="discovery-[^"]+"[^>]*>[\s\S]*?<\/section>\n?/g,'');
  if(f==='tur-rotalari.html')html=html.replace(/<main\b[\s\S]*?<\/main>/,discovery.routeMain);
  if(f==='index.html'){
-  html=html.replace('<h1>Güncel Kültür, Tatil, Doğa ve Kış Turlarımız</h1>','<h1>Mersin Çıkışlı Günübirlik ve Konaklamalı Turlar</h1>');
+  html=html.replace(/<h1>(?:Güncel Kültür, Tatil, Doğa ve Kış Turlarımız|Mersin Çıkışlı Günübirlik ve Konaklamalı Turlar)<\/h1>/,'<h1>Günübirlik ve Konaklamalı Turlar</h1>');
  }
  if(f==='hakkimizda.html')html=html.replace('</main>',discovery.about+'</main>');
  const fact=facts.find(t=>t.detailUrl===f);
