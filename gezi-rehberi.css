@@ -9,3 +9,32 @@
 .guide-read-count{display:inline-flex;align-items:center;gap:6px;color:inherit;font-size:14px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
 .guide-read-count svg{flex:none}.guide-card .guide-read-count{display:flex;margin:0 0 12px;color:#52645c}.article-meta{flex-wrap:wrap;align-items:center}.article-meta .guide-read-count{margin-left:6px}
 html[data-site-theme="dark"] .guide-read-count{color:#c1d2c9}
+
+/* A share control anchored at the lower right of every guide card. */
+.guide-card{display:flex;flex-direction:column}
+.guide-card[hidden]{display:none}
+.guide-card>div{display:flex;flex:1;flex-direction:column;min-width:0}
+.guide-card-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.guide-share-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border:1px solid #b5d3c3;border-radius:11px;background:#edf7f1;color:#17633f;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
+.guide-share-button svg{width:16px;height:16px;flex:none}
+.guide-share-button:hover{background:#dcefe4}
+.guide-share-button:focus-visible,.guide-share-dialog button:focus-visible,.guide-share-dialog a:focus-visible{outline:2px solid #4eae83;outline-offset:3px}
+html[data-site-theme="dark"] .guide-share-button{background:#243d32;border-color:#527962;color:#cdebd9}
+.guide-share-dialog{box-sizing:border-box;width:min(450px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:1px solid #d1dfd8;border-radius:18px;background:#fff;color:#152b20;box-shadow:0 20px 55px #0004}
+.guide-share-dialog::backdrop{background:rgb(0 0 0 / 65%)}
+.guide-share-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.guide-share-dialog h2{font-size:20px;line-height:1.2;margin:0}
+.guide-share-dialog .guide-share-close{font:inherit;font-size:24px;line-height:1;width:36px;height:36px;border:1px solid #d1dfd8;border-radius:10px;background:#f3f7f4;color:#152b20;cursor:pointer}
+.guide-share-preview{display:block;width:100%;max-height:210px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#e4eee8}
+.guide-share-title{margin:12px 0;font-size:18px;line-height:1.3}
+.guide-share-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guide-share-options button,.guide-share-options a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;border:1px solid #bbd2c6;border-radius:11px;background:#f2f8f5;color:#17633f;padding:9px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.guide-share-options button:disabled{opacity:.55;cursor:wait}
+.guide-share-options [data-share-image]{background:#8b2b81;color:#fff;border-color:#8b2b81}
+.guide-share-options [data-share-whatsapp]{background:#128144;color:#fff;border-color:#128144}
+.guide-share-options [data-share-facebook]{background:#2465b5;color:white;border-color:#2465b5}
+.guide-share-url{display:block;width:100%;margin:12px 0 6px;padding:9px 10px;border:1px solid #c9d9cf;border-radius:9px;font:inherit;font-size:12px;color:#34493e;background:#fff}
+.guide-share-help,.guide-share-status{font-size:12px;line-height:1.5;margin:7px 0 0;color:#52645c}
+.guide-share-status:not(:empty){font-weight:800;color:#17633f}
+html[data-site-theme="dark"] .guide-share-dialog{background:#17231e;color:#eef6f0;border-color:#507162}
+html[data-site-theme="dark"] .guide-share-help,html[data-site-theme="dark"] .guide-share-status{color:#c9dfd1}

@@ -33,6 +33,14 @@ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const sitemapUrls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const titles=new Set();let trips=0;
 const tourShareImages=JSON.parse(fs.readFileSync(path.join(root,'scripts/tour-share-images.json'),'utf8'));
+const guideShareImages=JSON.parse(fs.readFileSync(path.join(root,'scripts/guide-share-images.json'),'utf8'));
+const guideIndex=fs.readFileSync(path.join(root,'gezi-rehberi.html'),'utf8');
+const guideCards=[...guideIndex.matchAll(/<article\b[^>]*class="guide-card"[^>]*>[\s\S]*?<\/article>/g)];
+if(guideCards.length!==Object.keys(guideShareImages).length)seoErrors.push('Guide share: card and preview counts differ');
+for(const [card] of guideCards){
+ const slug=card.match(/href="\/gezi-rehberi\/([a-z0-9-]+)\.html"/)?.[1];
+ if(!slug||!card.includes('data-guide-share="'+slug+'"')||!guideShareImages['gezi-rehberi/'+slug+'.html'])seoErrors.push('Guide card missing its associated share button: '+slug);
+}
 const sharePaths=new Set();
 for(const file of files){
  const rel=path.relative(root,file),html=fs.readFileSync(file,'utf8'),url=origin+(rel==='index.html'?'/':'/'+rel);
@@ -49,6 +57,15 @@ for(const file of files){
  }
  if(hiddenFiles.has(rel)&&(!html.includes('content="noindex,follow"')||sitemapUrls.includes(url)))seoErrors.push(`${rel}: hidden tour indexing policy`);
  if(!hiddenFiles.has(rel)&&!sitemapUrls.includes(url))seoErrors.push(`${rel}: absent from sitemap`);
+ if(rel.startsWith('gezi-rehberi/')){
+  const share=guideShareImages[rel];
+  if(!share)seoErrors.push(rel+': missing guide share image');
+  else{
+   const expected=origin+share.path,asset=path.join(root,share.path.slice(1));
+   for(const [attr,key,value] of [['property','og:image',expected],['property','og:image:secure_url',expected],['name','twitter:image',expected],['property','og:image:type','image/jpeg'],['property','og:image:width',share.width],['property','og:image:height',share.height]])if(!html.includes('<meta '+attr+'="'+key+'" content="'+value+'">'))seoErrors.push(rel+': incorrect '+key);
+   if(!fs.existsSync(asset)||!fs.readFileSync(asset).subarray(0,3).equals(Buffer.from([255,216,255])))seoErrors.push(rel+': guide social preview is not a local JPEG');
+  }
+ }
  const schemas=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)];
  if(schemas.length!==1)seoErrors.push(`${rel}: expected one consolidated schema`);
  for(const [,raw] of schemas){

@@ -5,11 +5,13 @@ import {createHash} from 'node:crypto';
 import {renderTourTerms} from './tour-terms.mjs';
 import {business,discoveryContent} from './discovery-content.mjs';
 import {addGuideReaderCounts} from './guide-reader-markup.mjs';
+import {addGuideSharing} from './guide-share-markup.mjs';
 import {applyWinterTheme} from './winter-markup.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const origin='https://www.geziplatformuu.com';
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const tourShareImages=JSON.parse(read('scripts/tour-share-images.json'));
+const guideShareImages=JSON.parse(read('scripts/guide-share-images.json'));
 const write=(f,s)=>{if(!fs.existsSync(path.join(root,f))||read(f)!==s)fs.writeFileSync(path.join(root,f),s)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|#39|#\d+|#x[\da-f]+);/gi,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&#39;':"'"}[x]??String.fromCodePoint(x[2]==='x'?parseInt(x.slice(3),16):parseInt(x.slice(2)))));
@@ -132,6 +134,7 @@ function faq(doc){return all(doc,n=>n.tag==='details'&&!cls(n,'tour-terms-detail
 for(const f of files){
  let html=read(f),doc=parse(html),url=canonical(f),info=pageInfo.get(f),title=titles[f]||text(one(doc,n=>n.tag==='title')),desc=descriptions[f]||info.desc||`${info.name}. Gezi Platformu – Mersin Özbek Turizm tur ve seyahat bilgileri.`;
  html=addGuideReaderCounts(html,f);
+ if(f==='gezi-rehberi.html')html=addGuideSharing(html);
  html=applyWinterTheme(html);
  // Remove previously generated sections before deterministic regeneration.
  html=html.replace(/<aside\b[^>]*id="seo-schedule-notice"[^>]*>[\s\S]*?<\/aside>/g,'');
@@ -211,10 +214,13 @@ for(const f of files){
  // Keep the page's visual cover and structured data unchanged.
  const tourShare=tourFiles.has(f)?tourShareImages[f]:null;
  if(tourFiles.has(f)&&(!tourShare||tourShare.source!==absolute(image)||!fs.existsSync(path.join(root,tourShare.path.slice(1)))))throw new Error(f+': missing or outdated tour share JPEG; regenerate tour-share images');
- const shareImage=tourShare?absolute(tourShare.path):absolute(image);
+ const guideShare=f.startsWith('gezi-rehberi/')?guideShareImages[f]:null;
+ if(f.startsWith('gezi-rehberi/')&&(!guideShare||!fs.existsSync(path.join(root,guideShare.path.slice(1)))))throw new Error(f+': missing guide share JPEG');
+ const socialShare=tourShare||guideShare;
+ const shareImage=socialShare?absolute(socialShare.path):absolute(image);
  html=replaceMeta(html,'og:image',shareImage,true);html=replaceMeta(html,'twitter:image',shareImage);
- if(tourShare){
-  for(const [key,value,property] of [['og:image:secure_url',shareImage,true],['og:image:type','image/jpeg',true],['og:image:width',tourShare.width,true],['og:image:height',tourShare.height,true],['og:image:alt',info.name,true],['twitter:image:alt',info.name]])html=replaceMeta(html,key,value,property);
+ if(socialShare){
+  for(const [key,value,property] of [['og:image:secure_url',shareImage,true],['og:image:type','image/jpeg',true],['og:image:width',socialShare.width,true],['og:image:height',socialShare.height,true],['og:image:alt',info.name,true],['twitter:image:alt',info.name]])html=replaceMeta(html,key,value,property);
  }
  if(f==='index.html'){
   for(const [key,value,property] of [['og:image:secure_url',absolute(image),true],['og:image:type','image/jpeg',true],['og:image:width','640',true],['og:image:height','640',true],['og:image:alt','Gezi Platformu - Dört Mevsim Gezi logosu',true],['twitter:image:alt','Gezi Platformu - Dört Mevsim Gezi logosu']])html=replaceMeta(html,key,value,property);
