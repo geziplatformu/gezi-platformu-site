@@ -130,5 +130,29 @@
     "height": 506,
     "path": "/assets/guide-share/yirce-kayin-ormanlari-gezi-rehberi.jpg",
     "source": "assets/tours/yirce-kayin-ormanlari-doga-turu-cover.jpg"
+  },
+  "gezi-rehberi/turkiyenin-en-iyi-kayak-merkezleri.html": {
+    "width": 1200,
+    "height": 875,
+    "path": "/assets/guide-share/turkiyenin-en-iyi-kayak-merkezleri.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:KAYAK_ERC%C4%B0YES_.jpg"
+  },
+  "gezi-rehberi/kapadokya-kis-gezi-rehberi.html": {
+    "width": 1200,
+    "height": 827,
+    "path": "/assets/guide-share/kapadokya-kis-gezi-rehberi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappadocia-winter.jpg"
+  },
+  "gezi-rehberi/kis-termal-tatil-rehberi.html": {
+    "width": 1200,
+    "height": 927,
+    "path": "/assets/guide-share/kis-termal-tatil-rehberi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Travertine_terraces_of_Pamukkale.jpg"
+  },
+  "gezi-rehberi/bolu-kis-doga-rotalari.html": {
+    "width": 1200,
+    "height": 731,
+    "path": "/assets/guide-share/bolu-kis-doga-rotalari.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_on_the_Lake_Abant.jpg"
   }
 }
