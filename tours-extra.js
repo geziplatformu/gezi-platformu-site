@@ -127,6 +127,6 @@ window.TOURS.push({
   "route": "Altay Kazak Köyü • Ketençimen Kayak Merkezi",
   "included": "Gidiş-dönüş araç ile ulaşım, Rehberlik ve refakat hizmeti, Seyahat koltuk sigortası, Araç içi ikramlar.",
   "excluded": "Yemek ücretleri; Ok atma ve at binme etkinlikleri (isteğe bağlı); Kızak, teleferik, kayak vb..",
-  "image": "/assets/tours/altay-kazak-koyu-ketencimen-kar-turu-cover.jpg",
+  "image": "/assets/tours/altay-kazak-koyu-ketencimen-kar-turu-cover-clean.jpg",
   "detailUrl": "altay-kazak-koyu-ketencimen-kar-turu.html"
 });
