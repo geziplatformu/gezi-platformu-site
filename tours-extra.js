@@ -110,3 +110,23 @@ window.TOURS.push({
   "image": "https://i.ibb.co/qM3d5NxW/Karl-Yedikuyular-Kayak-Merkezi-Manzaras-044953.png",
   "detailUrl": "yedikuyular-baskonus-kar-turu.html"
 });
+
+window.TOURS.push({
+  "id": "altay-kazak-koyu-ketencimen-kar-turu",
+  "badge": "Kar Turu",
+  "type": "Günübirlik",
+  "title": "Altay Kazak Köyü & Ketençimen Kayak Merkezi Kar Turu",
+  "subtitle": "Altay Kazak Köyü • Ketençimen Kayak Merkezi",
+  "price": "1.750₺",
+  "deposit": 750,
+  "scheduleYear": 2027,
+  "duration": "Günübirlik",
+  "departure": "Mersin • Tarsus • Adana",
+  "dates": "20 Aralık 2026 Pazar • 27 Aralık 2026 Pazar • 31 Aralık 2026 Perşembe 🎄 • 01 Ocak 2027 Cuma 🎄 • 03 Ocak 2027 Pazar",
+  "summary": "Altay Kazak Köyü’nde Orta Asya kültürü, Ketençimen Kayak Merkezi’nde kayak, kızak, teleferik ve sıcak çikolata keyfi. Çocuklu ailelere uygundur; sıcak kapalı alan mevcuttur.",
+  "route": "Altay Kazak Köyü • Ketençimen Kayak Merkezi",
+  "included": "Gidiş-dönüş araç ile ulaşım, Rehberlik ve refakat hizmeti, Seyahat koltuk sigortası, Araç içi ikramlar.",
+  "excluded": "Yemek ücretleri; Ok atma ve at binme etkinlikleri (isteğe bağlı); Kızak, teleferik, kayak vb..",
+  "image": "/assets/tours/altay-kazak-koyu-ketencimen-kar-turu-cover.jpg",
+  "detailUrl": "altay-kazak-koyu-ketencimen-kar-turu.html"
+});

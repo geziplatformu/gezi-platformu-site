@@ -67,3 +67,15 @@ assert.deepEqual(Array.from(context.oneNightErciyes.dates.split('•'),piece=>da
 ]);
 assert.ok(context.window.TOURS.some(t=>t.id==='kayak-egitimi-dahil-erciyes-turu'&&t.price==='5.999 TL'));
 console.log('One-night Erciyes: 16 dates, 2026–2027 season, price, deposit and separate overnight products verified.');
+
+// Altay Kazak Köyü & Ketençimen: published 2026–2027 day-tour schedule.
+context.altayTour=context.window.TOURS.find(t=>t.id==='altay-kazak-koyu-ketencimen-kar-turu');
+assert.ok(context.altayTour);
+assert.equal(context.altayTour.price,'1.750₺');
+assert.equal(context.altayTour.deposit,750);
+assert.deepEqual(Array.from(context.altayTour.dates.split('•'),piece=>day(explicit(piece,2026,12,13))),["2026-12-20","2026-12-27","2026-12-31","2027-01-01","2027-01-03"]);
+context.caseToday=new Date(2026,11,13);
+assert.equal(day(vm.runInContext('nearestTourDate(altayTour)',context)?.date),'2026-12-20');
+context.caseToday=new Date(2027,0,4);
+assert.equal(vm.runInContext('hasUpcomingDeparture(altayTour)',context),false);
+console.log('Altay/Ketençimen: five dates, price, deposit, next departure and expiration verified.');
