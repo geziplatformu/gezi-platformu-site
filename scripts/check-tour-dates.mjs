@@ -52,21 +52,25 @@ context.yearlessTour={dates:'15–20 Aralık'};
 assert.equal(vm.runInContext('hasUpcomingDeparture(yearlessTour)',context),false);
 console.log('Browser listing: current, expired and unconfirmed-year tour visibility passed.');
 
-// One-night Erciyes season keeps all 16 departures and both hotel products separate.
+// Both Erciyes products retain independent and current 2027 dates, hotels and prices.
 vm.runInContext(fs.readFileSync(new URL('../tours-extra.js',import.meta.url),'utf8'),context);
-context.oneNightErciyes=context.window.TOURS.find(t=>t.id==='erciyes-kayak-turu-1-gece-2-gun');
-assert.ok(context.oneNightErciyes);
-assert.equal(context.oneNightErciyes.price,'4.499 TL');
-assert.equal(context.oneNightErciyes.deposit,1500);
-assert.equal(context.oneNightErciyes.type,'Konaklamalı');
-assert.equal(context.oneNightErciyes.hotels.length,1);
-assert.equal(context.oneNightErciyes.hotels[0].price,4499);
-assert.deepEqual(Array.from(context.oneNightErciyes.dates.split('•'),piece=>day(explicit(piece,2026,12,3))),[
- '2026-12-19','2026-12-23','2026-12-26','2027-01-02','2027-01-06','2027-01-09','2027-01-13','2027-01-16',
- '2027-01-20','2027-01-23','2027-01-27','2027-01-30','2027-02-03','2027-02-06','2027-02-10','2027-02-13'
-]);
-assert.ok(context.window.TOURS.some(t=>t.id==='kayak-egitimi-dahil-erciyes-turu'&&t.price==='5.999 TL'));
-console.log('One-night Erciyes: 16 dates, 2026–2027 season, price, deposit and separate overnight products verified.');
+for(const [id,price,hotel,hotelPrice,dates] of [
+ ['erciyes-kayak-turu-1-gece-2-gun','4.999 TL','Büpa Hotel Kayseri',4999,['2027-01-02','2027-01-09','2027-01-16','2027-01-23','2027-01-27','2027-01-30','2027-02-03','2027-02-06']],
+ ['kayak-egitimi-dahil-erciyes-turu','9.499 TL','Dedeman Otel Kayseri',9499,['2026-12-30','2027-01-01','2027-01-08','2027-01-15','2027-01-22','2027-01-26','2027-01-29','2027-02-02','2027-02-05','2027-02-12','2027-02-19']]
+]){
+ const t=context.window.TOURS.find(t=>t.id===id);
+ assert.ok(t);
+ assert.equal(t.price,price);
+ assert.equal(t.deposit,2000);
+ assert.equal(t.balanceDaysBefore,2);
+ assert.equal(t.minAge,7);
+ assert.equal(t.type,'Konaklamalı');
+ assert.equal(t.hotels.length,1);
+ assert.equal(t.hotels[0].name,hotel);
+ assert.equal(t.hotels[0].price,hotelPrice);
+ assert.deepEqual(Array.from(t.dates.split('•'),piece=>day(explicit(piece,2026,12,17))),dates);
+}
+console.log('Erciyes: 8 one-night and 11 two-night departures, hotels, payment and price verified.');
 
 // Altay Kazak Köyü & Ketençimen: published 2026–2027 day-tour schedule.
 context.altayTour=context.window.TOURS.find(t=>t.id==='altay-kazak-koyu-ketencimen-kar-turu');

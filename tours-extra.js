@@ -32,29 +32,27 @@ window.TOURS.push({
   "badge": "Kayak Eğitimi Dahil",
   "type": "Konaklamalı",
   "title": "Erciyes Kayak Turu – 2 Gece 2 Gün",
-  "subtitle": "Erciyes Kayak Merkezi • Temel Kayak Eğitimi • 2 Otel Seçeneği",
-  "price": "5.999 TL",
-  "startingPrice": true,
+  "subtitle": "Erciyes Kayak Merkezi • Dedeman Otel Kayseri • Temel Kayak Eğitimi",
+  "price": "9.499 TL",
   "deposit": 2000,
   "duration": "2 Gece 2 Tam Gün",
   "departure": "Mersin • Tarsus • Adana",
-  "dates": "25–27 Aralık 2026 • 30 Aralık 2026–01 Ocak 2027 (YILBAŞI ÖZEL) • 01–03 Ocak 2027 • 08–10 Ocak 2027 • 15–17 Ocak 2027 • 22–24 Ocak 2027 (Sömestr Özel) • 26–28 Ocak 2027 (Sömestr Haftaiçi) • 29–31 Ocak 2027 (Sömestr Özel) • 02–04 Şubat 2027 (Sömestr Haftaiçi) • 05–07 Şubat 2027 (Sömestr Özel) • 12–14 Şubat 2027 • 19–21 Şubat 2027",
-  "summary": "Temel kayak eğitimi dahil, 2 gece konaklamalı Erciyes turu. X Premium Otel ve Dedeman Otel Kayseri seçenekleriyle 2 tam gün.",
+  "dates": "30 Aralık 2026–01 Ocak 2027 (Yılbaşı Özel) • 01–03 Ocak 2027 • 08–10 Ocak 2027 • 15–17 Ocak 2027 • 22–24 Ocak 2027 (Sömestr) • 26–28 Ocak 2027 (Sömestr) • 29–31 Ocak 2027 (Sömestr) • 02–04 Şubat 2027 • 05–07 Şubat 2027 • 12–14 Şubat 2027 • 19–21 Şubat 2027",
+  "summary": "Dedeman Otel Kayseri’de 2 gece konaklamalı, temel kayak eğitimi dahil Erciyes turu. 7 yaş ve üzeri katılımcılara uygundur.",
   "route": "Erciyes Kayak Merkezi, Kayseri.",
-  "included": "Temel Kayak Eğitimi, Gece Kayağı için Ücretsiz Shuttle Transferi, Ulaşım, 2 Gece Otel Konaklaması, 2 Sabah kahvaltı (Otelde), Zorunlu Seyahat Sigortası, Araç içi sıcak ikram, Profesyonel Rehberlik Hizmeti.",
+  "included": "Temel Kayak Eğitimi, Gidiş Dönüş Ulaşım, Kayak Merkezi Transferi, 2 Gece Otel Konaklaması, 2 Sabah Kahvaltısı (Otelde), Seyahat Sigortası, Araç İçi Sıcak İkram.",
   "image": "/assets/tours/kayak-egitimi-dahil-erciyes-turu-cover.webp",
   "detailUrl": "kayak-egitimi-dahil-erciyes-turu.html",
   "hotels": [
-    {
-      "name": "X Premium Otel Kayseri",
-      "price": 5999
-    },
     {
       "name": "Dedeman Otel Kayseri",
       "price": 9499
     }
   ],
-  "excluded": "Teleferik, kayak ve kızak ücretleri; öğle ve akşam yemekleri."
+  "excluded": "Teleferik, kayak ve kızak ücretleri; öğle ve akşam yemekleri.",
+  "vehicle": "Kişi sayısına göre 19, 27 veya 46 kişilik araç",
+  "balanceDaysBefore": 2,
+  "minAge": 7
 });
 
 window.TOURS.push({
@@ -62,33 +60,33 @@ window.TOURS.push({
   "badge": "1 Gece 2 Gün",
   "type": "Konaklamalı",
   "title": "Erciyes Kayak Turu – 1 Gece 2 Gün",
-  "subtitle": "Erciyes Kayak Merkezi • X Premium Otel • Temel Kayak Eğitimi",
-  "price": "4.499 TL",
-  "deposit": 1500,
+  "subtitle": "Erciyes Kayak Merkezi • Büpa Hotel Kayseri • Temel Kayak Eğitimi",
+  "price": "4.999 TL",
+  "deposit": 2000,
   "duration": "1 Gece 2 Gün",
   "departure": "Mersin • Tarsus • Adana",
-  "dates": "19–20 Aralık 2026 • 23–24 Aralık 2026 • 26–27 Aralık 2026 • 02–03 Ocak 2027 • 06–07 Ocak 2027 • 09–10 Ocak 2027 • 13–14 Ocak 2027 • 16–17 Ocak 2027 (Sömestr) • 20–21 Ocak 2027 (Sömestr) • 23–24 Ocak 2027 (Sömestr) • 27–28 Ocak 2027 (Sömestr) • 30–31 Ocak 2027 (Sömestr) • 03–04 Şubat 2027 • 06–07 Şubat 2027 • 10–11 Şubat 2027 • 13–14 Şubat 2027",
-  "summary": "X Premium Otel Kayseri’de 1 gece konaklamalı, temel kayak eğitimi dahil Erciyes turu. Her tarih 14 kişiyle sınırlıdır; ulaşım 19+1 Mercedes-Benz Sprinter ile sağlanır.",
+  "dates": "02–03 Ocak 2027 • 09–10 Ocak 2027 • 16–17 Ocak 2027 • 23–24 Ocak 2027 (Sömestr) • 27–28 Ocak 2027 (Sömestr) • 30–31 Ocak 2027 (Sömestr) • 03–04 Şubat 2027 (Sömestr) • 06–07 Şubat 2027 (Sömestr)",
+  "summary": "Büpa Hotel Kayseri’de 1 gece konaklamalı, temel kayak eğitimi dahil Erciyes turu. 7 yaş ve üzeri katılımcılara uygundur.",
   "route": "Erciyes Kayak Merkezi, Kayseri.",
-  "included": "Temel Kayak Eğitimi, Gidiş Dönüş Ulaşım, Kayak Merkezi Transferi, 1 Gece Otel Konaklaması, 1 Sabah Kahvaltısı (Otelde), 1618 No.lu Seyahat Sigortası, Araç İçi Sıcak İkram, Rehberlik Hizmeti.",
-  "excluded": "Teleferik, Kayak ve Kızak Ücretleri; Öğle ve Akşam Yemekleri.",
+  "included": "Temel Kayak Eğitimi, Gidiş Dönüş Ulaşım, Kayak Merkezi Transferi, 1 Gece Otel Konaklaması, 1 Sabah Kahvaltısı (Otelde), Seyahat Sigortası, Araç İçi Sıcak İkram.",
+  "excluded": "Teleferik, kayak ve kızak ücretleri; öğle ve akşam yemekleri.",
   "image": "/assets/tours/erciyes-kayak-turu-1-gece-2-gun-cover-clean.webp",
   "detailUrl": "erciyes-kayak-turu-1-gece-2-gun.html",
   "hotels": [
     {
-      "name": "X Premium Otel Kayseri",
-      "price": 4499
+      "name": "Büpa Hotel Kayseri",
+      "price": 4999
     }
   ],
-  "capacity": 14,
-  "vehicle": "19+1 Mercedes-Benz Sprinter",
+  "vehicle": "Kişi sayısına göre 19, 27 veya 46 kişilik araç",
   "balanceDaysBefore": 2,
   "childDiscount": {
     "minAge": 7,
-    "maxAge": 11,
+    "maxAge": 10,
     "amount": 500,
     "requiredAdults": 2
-  }
+  },
+  "minAge": 7
 });
 
 window.TOURS.push({
