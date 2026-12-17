@@ -83,3 +83,10 @@ assert.equal(day(vm.runInContext('nearestTourDate(altayTour)',context)?.date),'2
 context.caseToday=new Date(2027,0,4);
 assert.equal(vm.runInContext('hasUpcomingDeparture(altayTour)',context),false);
 console.log('Altay/Ketençimen: five dates, price, deposit, next departure and expiration verified.');
+
+// Withdrawn Altay/Ketençimen tour must never be inserted in the active browser list.
+const activeCatalogue=vm.createContext({window:{}});
+for(const f of ['tours.js','tours-extra.js','tour-images.js'])vm.runInContext(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'),activeCatalogue);
+vm.runInContext(fs.readFileSync(new URL('../app.js',import.meta.url),'utf8').split('const core=')[0],activeCatalogue);
+assert.ok(!activeCatalogue.window.TOURS.some(t=>t.id==='altay-kazak-koyu-ketencimen-kar-turu'));
+console.log('Altay/Ketençimen: withdrawn from the active catalogue.');

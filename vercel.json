@@ -17,6 +17,11 @@
       "permanent": true
     },
     {
+      "source": "/altay-kazak-koyu-ketencimen-kar-turu.html",
+      "destination": "/#turlar",
+      "permanent": false
+    },
+    {
       "source": "/baskonus-menzelet-ali-kayasi.html",
       "destination": "/#turlar",
       "permanent": false
